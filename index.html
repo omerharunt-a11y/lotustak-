@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus By Esra | El Yapımı Takılar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .gold { color: #d4af87; }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1611590027211-b954fd027b51?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card {
+            transition: all 0.4s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 font-sans">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full bg-white shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="text-2xl font-serif tracking-widest gold">LOTUS</div>
+        <div class="flex gap-8 text-sm font-medium">
+            <a href="#kolye" class="hover:gold transition">Kolye</a>
+            <a href="#kupe" class="hover:gold transition">Küpe</a>
+            <a href="#zincir" class="hover:gold transition">Zincir</a>
+            <a href="#sahmeran" class="hover:gold transition">Şahmeran</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="https://instagram.com/lotusbyesra" target="_blank" class="text-xl hover:gold">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <button onclick="toggleCart()" class="relative">
+                <i class="fa-solid fa-bag-shopping text-xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-bg h-screen flex items-center text-white">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+        <h1 class="text-6xl md:text-7xl font-serif tracking-wider mb-4">Lotus By Esra</h1>
+        <p class="text-xl md:text-2xl mb-10 max-w-lg mx-auto">El yapımı, ruhu olan takılar...</p>
+        <a href="#kategoriler" class="inline-block border border-white hover:bg-white hover:text-black px-10 py-4 rounded-full text-sm tracking-widest transition">
+            KOLEKSİYONU İNCELE
+        </a>
+    </div>
+</section>
+
+<!-- Kategoriler -->
+<section id="kategoriler" class="py-20 px-6 max-w-7xl mx-auto">
+    <h2 class="text-4xl font-serif text-center mb-16">Koleksiyonlarımız</h2>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+        <!-- Kolye -->
+        <div class="group cursor-pointer" onclick="scrollToCategory('kolye')">
+            <div class="aspect-square overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Kolye">
+            </div>
+            <p class="text-center mt-4 font-medium text-lg">Kolyeler</p>
+        </div>
+
+        <!-- Küpe -->
+        <div class="group cursor-pointer" onclick="scrollToCategory('kupe')">
+            <div class="aspect-square overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Küpe">
+            </div>
+            <p class="text-center mt-4 font-medium text-lg">Küpeler</p>
+        </div>
+
+        <!-- Zincir -->
+        <div class="group cursor-pointer" onclick="scrollToCategory('zincir')">
+            <div class="aspect-square overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb9f3382?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Zincir">
+            </div>
+            <p class="text-center mt-4 font-medium text-lg">Zincirler</p>
+        </div>
+
+        <!-- Şahmeran -->
+        <div class="group cursor-pointer" onclick="scrollToCategory('sahmeran')">
+            <div class="aspect-square overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1611590027211-b954fd027b51?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Şahmeran">
+            </div>
+            <p class="text-center mt-4 font-medium text-lg">Şahmeran</p>
+        </div>
+    </div>
+</section>
+
+<!-- Ürünler (Kadın üzerinde) -->
+<section class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-serif text-center mb-12">Öne Çıkan Parçalar</h2>
+        
+        <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+            <!-- Ürünler JavaScript ile doldurulacak -->
+        </div>
+    </div>
+</section>
+
+<!-- Sepet Modal -->
+<div id="cartModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="bg-white w-full max-w-lg mx-4 rounded-3xl p-8">
+        <h3 class="text-2xl font-serif mb-6">Sepetim</h3>
+        <div id="cart-items" class="space-y-6 min-h-[300px]"></div>
+        <div class="border-t pt-6 mt-6">
+            <button onclick="alert('Ödeme entegrasyonu yakında aktif olacak!')" 
+                    class="w-full bg-black text-white py-4 rounded-2xl font-medium tracking-wider">
+                ÖDEMEYE GEÇ
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Ürün Verileri (Gerçekçi ve lüks)
+const products = [
+    { id:1, name:"Altın Su Yolu Kolye", price:2450, img:"https://images.unsplash.com/photo-1602173574767-37ac01994b2a", category:"kolye" },
+    { id:2, name:"İncili Minimal Küpe", price:980, img:"https://images.unsplash.com/photo-1535632787350-4e68ef0ac584", category:"kupe" },
+    { id:3, name:"Şahmeran Kolye - Gümüş", price:1650, img:"https://images.unsplash.com/photo-1611590027211-b954fd027b51", category:"sahmeran" },
+    { id:4, name:"İtalyan Zincir 18K", price:3200, img:"https://images.unsplash.com/photo-1515562141207-7a88fb9f3382", category:"zincir" },
+    { id:5, name:"Yıldız Detaylı Kolye", price:1350, img:"https://images.unsplash.com/photo-1602173574767-37ac01994b2a", category:"kolye" },
+    { id:6, name:"Elmas Kesim Halka Küpe", price:2150, img:"https://images.unsplash.com/photo-1535632787350-4e68ef0ac584", category:"kupe" }
+];
+
+let cart = [];
+
+function renderProducts() {
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    
+    products.forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product-card bg-white rounded-3xl overflow-hidden shadow-sm';
+        div.innerHTML = `
+            <div class="aspect-[4/5] relative">
+                <img src="${product.img}" class="w-full h-full object-cover" alt="${product.name}">
+            </div>
+            <div class="p-5">
+                <h3 class="font-medium">${product.name}</h3>
+                <p class="text-lg font-semibold mt-1">${product.price} TL</p>
+                <button onclick="addToCart(${product.id})" 
+                        class="mt-4 w-full bg-zinc-900 hover:bg-black text-white py-3 rounded-2xl text-sm tracking-wider transition">
+                    SEPETE EKLE
+                </button>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    document.getElementById('cart-count').textContent = cart.length;
+    alert(`${product.name} sepete eklendi!`);
+}
+
+function toggleCart() {
+    document.getElementById('cartModal').classList.toggle('hidden');
+}
+
+// Başlat
+renderProducts();
+</script>
+
+</body>
+</html>
